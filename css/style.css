@@ -1,0 +1,1205 @@
+/* ════════════════════════════════════════
+   BELOVED WEBSITE  —  style.css
+   Edit freely to change colours, fonts,
+   sizes and layouts.
+════════════════════════════════════════ */
+
+/* ── GOOGLE FONTS are loaded in index.html ── */
+
+/* ── CSS VARIABLES (change colours here) ── */
+:root {
+  --pink: #ff6b8a;
+  --rose: #e91e63;
+  --deep: #880e4f;
+  --gold: #ffd700;
+  --cream: #fff8f8;
+  --dark: #0a0a0a;
+}
+
+/* ── RESET ── */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background: var(--dark);
+  font-family: 'Playfair Display', serif;
+  overflow-x: hidden;
+}
+
+/* ════════════ HEARTS CANVAS ════════════ */
+#hearts-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* ════════════ LIGHTBOX ════════════ */
+#lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.92);
+  z-index: 9999;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  animation: fadeIn 0.3s ease;
+}
+
+#lightbox.open {
+  display: flex;
+}
+
+#lightbox img {
+  max-width: 90vw;
+  max-height: 90vh;
+  border-radius: 12px;
+  object-fit: contain;
+}
+
+#lightbox-close {
+  position: absolute;
+  top: 20px;
+  right: 24px;
+  font-size: 2rem;
+  color: #fff;
+  cursor: pointer;
+  background: none;
+  border: none;
+  z-index: 10000;
+}
+
+/* ════════════ LANDING ════════════ */
+#landing {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(ellipse at center, #1a0010 0%, #000 100%);
+  transition: opacity 1s ease, transform 1s ease;
+}
+
+#landing.hide {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+
+.landing-card {
+  text-align: center;
+  padding: 60px 50px;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid rgba(255, 107, 138, 0.3);
+  border-radius: 24px;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 0 80px rgba(233, 30, 99, 0.25),
+    inset 0 0 40px rgba(255, 107, 138, 0.05);
+  animation: cardFloat 4s ease-in-out infinite;
+  max-width: 600px;
+  width: 90%;
+}
+
+.rose-icon {
+  font-size: 4rem;
+  margin-bottom: 20px;
+  display: block;
+  animation: roseSpin 6s ease-in-out infinite;
+}
+
+.landing-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 6vw, 3.5rem);
+  color: #fff;
+  line-height: 1.3;
+  margin-bottom: 12px;
+  text-shadow: 0 0 30px rgba(255, 107, 138, 0.8);
+}
+
+.landing-sub {
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  color: rgba(255, 200, 200, 0.7);
+  font-size: 1.1rem;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+
+.start-btn {
+  padding: 18px 60px;
+  background: linear-gradient(135deg, #e91e63, #ff6b8a, #c2185b);
+  background-size: 200% 200%;
+  animation: btnGrad 3s ease infinite;
+  border: none;
+  border-radius: 50px;
+  color: #fff;
+  font-size: 1.2rem;
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  letter-spacing: 2px;
+  cursor: pointer;
+  box-shadow: 0 8px 32px rgba(233, 30, 99, 0.5);
+  transition: transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  overflow: hidden;
+}
+
+.start-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(45deg, transparent 30%, rgba(255, 255, 255, 0.2) 50%, transparent 70%);
+  transform: translateX(-100%);
+  animation: shine 2.5s infinite;
+}
+
+.start-btn:hover {
+  transform: scale(1.06);
+  box-shadow: 0 12px 40px rgba(233, 30, 99, 0.7);
+}
+
+/* ════════════ MAIN CONTENT ════════════ */
+#main {
+  display: none;
+}
+
+#main.show {
+  display: block;
+}
+
+/* ════════════ SECTION TITLES ════════════ */
+.section-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 5vw, 3rem);
+  color: var(--pink);
+  text-align: center;
+  margin-bottom: 50px;
+  text-shadow: 0 0 20px rgba(255, 107, 138, 0.5);
+}
+
+/* ════════════ 1. GOOGLE SEARCH ════════════ */
+#google-section {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: #fff;
+  padding: 40px 20px;
+}
+
+.google-logo {
+  font-size: clamp(3rem, 10vw, 6rem);
+  font-weight: 700;
+  margin-bottom: 30px;
+  font-family: 'Roboto', sans-serif;
+  letter-spacing: -2px;
+}
+
+.google-logo span:nth-child(1) {
+  color: #4285F4
+}
+
+.google-logo span:nth-child(2) {
+  color: #EA4335
+}
+
+.google-logo span:nth-child(3) {
+  color: #FBBC05
+}
+
+.google-logo span:nth-child(4) {
+  color: #4285F4
+}
+
+.google-logo span:nth-child(5) {
+  color: #34A853
+}
+
+.google-logo span:nth-child(6) {
+  color: #EA4335
+}
+
+.search-box-wrap {
+  width: 100%;
+  max-width: 580px;
+  border: 1px solid #dfe1e5;
+  border-radius: 24px;
+  padding: 14px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  background: #fff;
+  margin-bottom: 20px;
+}
+
+.search-icon {
+  font-size: 1.2rem;
+  color: #9aa0a6;
+  flex-shrink: 0;
+}
+
+#typewriter {
+  font-family: 'Roboto', sans-serif;
+  font-size: 1.1rem;
+  color: #202124;
+  flex: 1;
+  border: none;
+  outline: none;
+  white-space: nowrap;
+  overflow: hidden;
+}
+
+.cursor-blink {
+  display: inline-block;
+  width: 2px;
+  height: 1.1em;
+  background: #4285F4;
+  vertical-align: middle;
+  margin-left: 2px;
+  animation: blink 0.8s step-end infinite;
+}
+
+#google-results {
+  display: none;
+  width: 100%;
+  max-width: 900px;
+  animation: resultsIn 0.8s ease forwards;
+}
+
+.results-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.5rem, 4vw, 2.5rem);
+  color: var(--rose);
+  text-align: center;
+  margin-bottom: 30px;
+  text-shadow: 0 2px 8px rgba(233, 30, 99, 0.2);
+}
+
+/* ════════════ 2. BURST GRID ════════════ */
+#burst-section {
+  min-height: 100vh;
+  background: #0d0d0d;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  position: relative;
+  overflow: hidden;
+}
+
+.burst-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+  width: 100%;
+  max-width: 1100px;
+}
+
+.burst-card {
+  border-radius: 16px;
+  overflow: hidden;
+  position: relative;
+  aspect-ratio: 1;
+  opacity: 0;
+  animation: burstIn 0.6s ease forwards;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  transition: transform 0.3s;
+}
+
+.burst-card:hover {
+  transform: scale(1.05) rotate(1deg);
+  z-index: 10;
+}
+
+.burst-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s;
+}
+
+.burst-card:hover img {
+  transform: scale(1.1);
+}
+
+.burst-card .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(233, 30, 99, 0.7) 0%, transparent 60%);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.burst-card:hover .overlay {
+  opacity: 1;
+}
+
+.burst-card .heart-label {
+  position: absolute;
+  bottom: 10px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  color: #fff;
+  font-size: 1.4rem;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.burst-card:hover .heart-label {
+  opacity: 1;
+}
+
+/* ════════════ 3. CINEMATIC SLIDER ════════════ */
+#cinematic-section {
+  min-height: 100vh;
+  background: #000;
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+.cine-frame {
+  width: 100%;
+  max-width: 1000px;
+  position: relative;
+  border-top: 20px solid #111;
+  border-bottom: 20px solid #111;
+}
+
+.cine-track {
+  display: flex;
+  transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+.cine-slide {
+  min-width: 100%;
+  aspect-ratio: 16/9;
+  overflow: hidden;
+  position: relative;
+}
+
+.cine-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.cine-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.3);
+  display: flex;
+  align-items: flex-end;
+  padding: 30px;
+}
+
+.cine-quote {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(1.4rem, 4vw, 2.5rem);
+  color: #fff;
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.8);
+  line-height: 1.3;
+}
+
+.filmstrip {
+  display: flex;
+  gap: 4px;
+  margin-top: 12px;
+  overflow: hidden;
+  width: 100%;
+  max-width: 1000px;
+}
+
+.filmhole {
+  width: 30px;
+  height: 20px;
+  border: 2px solid #333;
+  border-radius: 3px;
+  background: #111;
+  flex-shrink: 0;
+}
+
+/* ════════════ 4. MAIN GALLERY SLIDER ════════════ */
+#slider-section {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #0a0010, #1a0020);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.main-slider {
+  width: 100%;
+  max-width: 900px;
+  position: relative;
+}
+
+.slider-track {
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  box-shadow: 0 0 60px rgba(233, 30, 99, 0.4);
+  aspect-ratio: 16/9;
+}
+
+.slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 0.8s ease, transform 0.8s ease;
+  transform: translateX(100%);
+}
+
+.slide.active {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+.slide.exit {
+  opacity: 0;
+  transform: translateX(-100%);
+}
+
+.slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: contain;
+}
+
+.slide-caption {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, 0.8), transparent);
+  padding: 30px 24px 20px;
+  color: #fff;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.6rem;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.5);
+}
+
+
+/* Shared nav */
+.slider-nav {
+  display: flex;
+  gap: 16px;
+  margin-top: 24px;
+  justify-content: center;
+  align-items: center;
+}
+
+.nav-btn {
+  background: rgba(255, 107, 138, 0.15);
+  border: 1px solid rgba(255, 107, 138, 0.4);
+  color: var(--pink);
+  border-radius: 50%;
+  width: 60px;
+  height: 60px;
+  font-size: 1.6rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.nav-btn:hover {
+  background: var(--rose);
+  color: #fff;
+  border-color: var(--rose);
+}
+
+.slider-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 107, 138, 0.3);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.dot.active {
+  background: var(--rose);
+  transform: scale(1.3);
+}
+
+/* ════════════ 5. INSTAGRAM FEED ════════════ */
+#insta-section {
+  background: #fafafa;
+  padding: 60px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.insta-section-title {
+  font-family: 'Dancing Script', cursive;
+  font-size: 2rem;
+  color: var(--rose);
+  margin-bottom: 24px;
+}
+
+.insta-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin-bottom: 32px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid #dbdbdb;
+  width: 100%;
+  max-width: 600px;
+}
+
+.insta-avatar {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
+}
+
+.insta-name {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 1rem;
+  color: #262626;
+}
+
+.insta-bio {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.85rem;
+  color: #8e8e8e;
+}
+
+.insta-follow-btn {
+  margin-left: auto;
+  background: #0095f6;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 6px 18px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.insta-stories {
+  display: flex;
+  gap: 16px;
+  overflow-x: auto;
+  width: 100%;
+  max-width: 600px;
+  margin-bottom: 24px;
+  padding-bottom: 8px;
+  scrollbar-width: none;
+}
+
+.insta-stories::-webkit-scrollbar {
+  display: none;
+}
+
+.story-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  flex-shrink: 0;
+  cursor: pointer;
+}
+
+.story-ring {
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888);
+}
+
+.story-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid #fff;
+}
+
+.story-label {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.72rem;
+  color: #262626;
+}
+
+.insta-feed {
+  width: 100%;
+  max-width: 600px;
+}
+
+.insta-post {
+  background: #fff;
+  border: 1px solid #dbdbdb;
+  border-radius: 8px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+.post-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px;
+}
+
+.post-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 2px solid transparent;
+  background:
+    linear-gradient(#fff, #fff) padding-box,
+    linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888) border-box;
+}
+
+.post-user {
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #262626;
+}
+
+.post-location {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.75rem;
+  color: #8e8e8e;
+}
+
+.post-more {
+  margin-left: auto;
+  color: #262626;
+  font-size: 1.2rem;
+  cursor: pointer;
+}
+
+.post-img {
+  width: 100%;
+  aspect-ratio: 1/1;
+  object-fit: contain;
+  display: block;
+}
+
+.post-actions {
+  display: flex;
+  gap: 16px;
+  padding: 12px 12px 8px;
+  font-size: 1.4rem;
+}
+
+.post-actions span {
+  cursor: pointer;
+  transition: transform 0.15s;
+}
+
+.post-actions span:hover {
+  transform: scale(1.2);
+}
+
+.post-likes {
+  padding: 0 12px 4px;
+  font-family: 'Roboto', sans-serif;
+  font-weight: 700;
+  font-size: 0.9rem;
+  color: #262626;
+}
+
+.post-caption {
+  padding: 0 12px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.9rem;
+  color: #262626;
+}
+
+.post-caption b {
+  font-weight: 700;
+}
+
+.post-time {
+  padding: 0 12px 12px;
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.75rem;
+  color: #8e8e8e;
+}
+
+/* ════════════ 6. LOVE LETTER ════════════ */
+#letter-section {
+  min-height: 60vh;
+  background: linear-gradient(135deg, #fff8f8, #ffe0e8);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+}
+
+.letter-paper {
+  background: #fff;
+  max-width: 600px;
+  width: 100%;
+  padding: 50px 40px;
+  border-radius: 4px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05),
+    0 20px 40px rgba(233, 30, 99, 0.12),
+    4px 0 0 #ffd6e0, -4px 0 0 #ffd6e0;
+  position: relative;
+  line-height: 1.9;
+  border-top: 3px solid var(--rose);
+}
+
+.letter-paper::before {
+  content: '';
+  position: absolute;
+  left: 70px;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  background: rgba(233, 30, 99, 0.15);
+}
+
+.letter-date {
+  font-family: 'Roboto', sans-serif;
+  font-size: 0.85rem;
+  color: #aaa;
+  margin-bottom: 24px;
+}
+
+.letter-body {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.05rem;
+  color: #333;
+  font-style: italic;
+}
+
+.letter-sign {
+  margin-top: 32px;
+  font-family: 'Dancing Script', cursive;
+  font-size: 1.8rem;
+  color: var(--rose);
+}
+
+/* ════════════ 7. FINAL BANNER ════════════ */
+#final-section {
+  min-height: 60vh;
+  background: radial-gradient(ellipse at center, #1a0010 0%, #000 100%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.final-text {
+  font-family: 'Dancing Script', cursive;
+  font-size: clamp(2rem, 6vw, 4rem);
+  color: #fff;
+  text-shadow: 0 0 40px rgba(255, 107, 138, 0.8);
+  margin-bottom: 16px;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+.final-sub {
+  color: rgba(255, 200, 210, 0.7);
+  font-size: 1.1rem;
+  font-style: italic;
+  font-family: 'Playfair Display', serif;
+}
+
+.big-heart {
+  font-size: 6rem;
+  margin-bottom: 24px;
+  animation: heartbeat 1.2s ease-in-out infinite;
+}
+
+/* ════════════ FLOATING PETALS ════════════ */
+.petal {
+  position: fixed;
+  pointer-events: none;
+  font-size: 1.2rem;
+  z-index: 999;
+  animation: petalFall linear infinite;
+}
+
+/* ════════════ ANIMATIONS ════════════ */
+@keyframes cardFloat {
+
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+
+  50% {
+    transform: translateY(-12px);
+  }
+}
+
+@keyframes roseSpin {
+
+  0%,
+  100% {
+    transform: rotate(-5deg) scale(1);
+  }
+
+  50% {
+    transform: rotate(5deg) scale(1.1);
+  }
+}
+
+@keyframes btnGrad {
+
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+@keyframes shine {
+  to {
+    transform: translateX(200%);
+  }
+}
+
+@keyframes blink {
+
+  0%,
+  100% {
+    opacity: 1
+  }
+
+  50% {
+    opacity: 0
+  }
+}
+
+@keyframes resultsIn {
+  from {
+    opacity: 0;
+    transform: translateY(30px)
+  }
+
+  to {
+    opacity: 1;
+    transform: none
+  }
+}
+
+@keyframes burstIn {
+  from {
+    opacity: 0;
+    transform: scale(0.5) rotate(var(--r));
+  }
+
+  to {
+    opacity: 1;
+    transform: scale(1) rotate(0deg);
+  }
+}
+
+@keyframes petalFall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: translateY(110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0
+  }
+
+  to {
+    opacity: 1
+  }
+}
+
+@keyframes pulse {
+
+  0%,
+  100% {
+    opacity: 1
+  }
+
+  50% {
+    opacity: 0.7
+  }
+}
+
+@keyframes heartbeat {
+
+  0%,
+  100% {
+    transform: scale(1)
+  }
+
+  30% {
+    transform: scale(1.15)
+  }
+
+  60% {
+    transform: scale(0.95)
+  }
+}
+
+
+
+/* ════════════ RESPONSIVE FIXES ════════════
+
+/* Tablet ve altı */
+@media (max-width: 992px) {
+  .landing-card {
+    padding: 40px 30px;
+    max-width: 90%;
+  }
+
+  .cine-frame,
+  .main-slider {
+    max-width: 100%;
+  }
+}
+
+/* Telefon ekranları */
+@media (max-width: 600px) {
+
+  /* Başlıklar ve yazılar */
+  .section-title {
+    font-size: 1.6rem;
+    margin-bottom: 24px;
+  }
+
+  .landing-title {
+    font-size: 2rem;
+  }
+
+  .landing-sub {
+    font-size: 0.9rem;
+  }
+
+  /* Grid kartları */
+  .burst-grid {
+    grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+    gap: 10px;
+  }
+
+
+
+
+
+  /* Slider ve cinematic */
+  .slider-track,
+  .cine-slide {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .slider-track,
+  .cine-track {
+    display: flex;
+    justify-content: center;
+    /* ortalar */
+    align-items: center;
+    overflow: hidden;
+    /* sağa taşmayı engeller */
+  }
+
+  .slide img,
+  .cine-slide img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    /* kırpmadan göster */
+    object-position: center;
+  }
+
+
+
+
+
+  .slide,
+  .cine-slide {
+    flex: 0 0 100%;
+    /* her slide tam genişlik */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .slide img,
+  .cine-slide img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    /* sabit oran */
+    object-fit: contain;
+    /* resmi kırpmadan gösterir */
+    object-position: center;
+    transform: scale(0.2);
+    /* biraz uzaklaştırır */
+  }
+
+  .slide-caption {
+    font-size: 1.2rem;
+    padding: 16px;
+  }
+
+  /* Navigasyon butonları */
+  .nav-btn {
+    width: 48px;
+    height: 48px;
+    font-size: 1.4rem;
+  }
+
+  /* Instagram feed */
+  .insta-feed,
+  .insta-header {
+    max-width: 100%;
+  }
+
+  .story-ring {
+    width: 48px;
+    height: 48px;
+  }
+
+  .insta-avatar {
+    width: 48px;
+    height: 48px;
+  }
+
+  .post-img {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  /* Love letter */
+  .letter-paper {
+    padding: 30px 20px;
+  }
+
+  .letter-body {
+    font-size: 0.95rem;
+  }
+
+  /* Final banner */
+  .final-text {
+    font-size: 2rem;
+  }
+
+  .big-heart {
+    font-size: 4rem;
+  }
+}
+
+
+
+/* ════════════ RESPONSIVE FIXES for SLIDERS ════════════ */
+
+/* Tablet ve altı */
+@media (max-width: 992px) {
+
+  .main-slider,
+  .cine-frame {
+    max-width: 100%;
+  }
+}
+
+/* Telefon ekranları */
+@media (max-width: 600px) {
+
+  /* Cinematic slider */
+  .cine-slide {
+    aspect-ratio: auto;
+    height: auto;
+  }
+
+  .cine-slide img {
+    width: 100%;
+    height: auto;
+    object-fit: cover;
+  }
+
+  .cine-quote {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* Main gallery slider */
+  .slider-track {
+    aspect-ratio: auto;
+    height: auto;
+    border-radius: 12px;
+  }
+
+  .slide {
+    position: relative;
+    opacity: 1;
+    transform: none;
+  }
+
+  .slide img {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+    /* kırpmadan göster */
+    object-position: center;
+    transform: scale(0.7);
+  }
+
+  .slide-caption {
+    font-size: 1rem;
+    padding: 12px;
+  }
+
+  /* Slider navigation */
+  .nav-btn {
+    width: 40px;
+    height: 40px;
+    font-size: 1.2rem;
+  }
+
+  .slider-dots {
+    gap: 6px;
+  }
+}

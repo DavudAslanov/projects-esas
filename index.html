@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sevgili Kızım İçin 🌹</title>
+    <link rel="stylesheet" href="css/style.css" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Roboto:wght@300;400&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body>
+    <!-- ══ KALP ANİMASYONU CANVAS ══ -->
+    <canvas id="hearts-canvas"></canvas>
+
+    <!-- ══ IŞIK KUTUSU ══ -->
+    <div id="lightbox">
+      <button id="lightbox-close">✕</button>
+      <img id="lightbox-img" src="" alt="Fotoğraf" />
+    </div>
+
+    <!-- ══ AÇILIŞ EKRANI ══ -->
+    <div id="landing">
+      <div class="landing-card">
+        <span class="rose-icon">🌹</span>
+        <h1 class="landing-title">
+          Dünyanın <br />en güzel kızı,<br />günaydın ☀️
+        </h1>
+        <p class="landing-sub">
+          Senin için özel olarak hazırlanmış küçük bir şey…
+        </p>
+        <button class="start-btn" id="startBtn">✨ Sürprizimi Aç ✨</button>
+      </div>
+    </div>
+
+    <!-- ══ ANA İÇERİK ══ -->
+    <div id="main">
+      <!-- 1. GOOGLE ARAMA EFEKTİ -->
+      <section id="google-section">
+        <div class="google-logo">
+          <span>G</span><span>o</span><span>o</span><span>g</span><span>l</span
+          ><span>e</span>
+        </div>
+        <div class="search-box-wrap">
+          <span class="search-icon">🔍</span>
+          <span id="typewriter"></span><span class="cursor-blink"></span>
+        </div>
+        <div id="google-results">
+          <p class="results-title">
+            🌹 Arama sonucu: Dünyanın en güzel kızı 🌹
+          </p>
+
+          <div class="burst-grid" id="google-grid"></div>
+        </div>
+      </section>
+
+      <!-- 2. FOTOĞRAF PATLAMA GRID -->
+      <section id="burst-section">
+        <h2 class="section-title">💫 Her açıdan bir şaheser 💫</h2>
+        <div class="burst-grid" id="burst-grid"></div>
+      </section>
+
+      <!-- 3. SİNEMATİK SLAYT -->
+      <section id="cinematic-section">
+        <h2 class="section-title">🎬 Senin Sinematik Hikayen</h2>
+        <div class="cine-frame">
+          <div class="cine-track" id="cineTrack"></div>
+        </div>
+        <div class="filmstrip" id="filmstrip"></div>
+        <div class="slider-nav" style="margin-top: 20px">
+          <button class="nav-btn" id="cinePrev">‹</button>
+          <div class="slider-dots" id="cineDots"></div>
+          <button class="nav-btn" id="cineNext">›</button>
+        </div>
+      </section>
+
+      <!-- 4. ANA GALERİ SLAYT -->
+      <section id="slider-section">
+        <h2 class="section-title">🌸 Senin Galerin 🌸</h2>
+        <div class="main-slider">
+          <div class="slider-track" id="sliderTrack"></div>
+          <div class="slider-nav">
+            <button class="nav-btn" id="slidePrev">‹</button>
+            <div class="slider-dots" id="sliderDots"></div>
+            <button class="nav-btn" id="slideNext">›</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. INSTAGRAM AKIŞI -->
+      <section id="insta-section">
+        <h2 class="insta-section-title">📸 En Sevdiğim Akış</h2>
+        <div class="insta-header">
+          <img
+            class="insta-avatar"
+            src="https://picsum.photos/seed/myrose/200/200"
+            alt="avatar"
+          />
+          <div>
+            <div class="insta-name">my_beloved_girl 🌹</div>
+            <div class="insta-bio">Dünyanın en güzel kızı ✨</div>
+          </div>
+          <button class="insta-follow-btn">Takip Et</button>
+        </div>
+        <div class="insta-stories" id="instaStories"></div>
+        <div class="insta-feed" id="instaFeed"></div>
+      </section>
+
+      <!-- 6. AŞK MEKTUBU -->
+      <section id="letter-section">
+        <div class="letter-paper">
+          <div class="letter-date">Bugün, daima, sonsuza dek…</div>
+          <div class="letter-body">
+            Sevgili sen,<br /><br />
+            Her sabah bu dünyada var olduğun için minnettar uyanıyorum.<br />
+            Gülüşün, her soğuk günü ısıtan güneş.<br />
+            Kahkahan, duymaktan asla vazgeçmek istemediğim melodi.<br /><br />
+            Sadece dışarıdan güzel değilsin — ki kesinlikle öylesin — aynı
+            zamanda bir insanın olabileceği her şekilde güzelsin.<br /><br />
+            Bu sayfayı yaptım çünkü özel olduğunu unuttuğun günlerde buraya
+            gelip hatırlayabilirsin: biri seni görüyor, değer veriyor ve
+            kelimelerin asla anlatamayacağı kadar çok seviyor.<br /><br />
+            Günaydın aşkım. Bugün ve her gün. 🌹
+          </div>
+          <div class="letter-sign">Sonsuza dek senin 💕</div>
+        </div>
+      </section>
+
+      <!-- 7. SON BANNER -->
+      <section id="final-section">
+        <div class="big-heart">❤️</div>
+        <p class="final-text">Her zaman sevilensin.</p>
+        <p class="final-sub">
+          Dünyanın en güzel kızı — ve bunu asla unutma.
+        </p>
+      </section>
+    </div>
+    <!-- /#main -->
+
+    <!-- ══ SCRIPTLER ══ -->
+    <script src="js/data.js"></script>
+    <script src="js/hearts.js"></script>
+    <script src="js/slider.js"></script>
+    <script src="js/instagram.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
